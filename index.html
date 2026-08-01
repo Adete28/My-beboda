@@ -1,0 +1,866 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Little Universe ✨</title>
+
+<style>
+/* =========================
+   BASIC SETTINGS
+========================= */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: Arial, sans-serif;
+  color: white;
+
+  background:
+    radial-gradient(circle at 20% 20%, rgba(113, 70, 255, 0.28), transparent 35%),
+    radial-gradient(circle at 80% 70%, rgba(181, 75, 255, 0.22), transparent 40%),
+    linear-gradient(135deg, #050817, #10103a 50%, #250d40);
+
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* =========================
+   FLOATING STARS
+========================= */
+
+.stars {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.star {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 10px white;
+  animation: floatStar linear infinite;
+}
+
+@keyframes floatStar {
+  0% {
+    transform: translateY(110vh) scale(0.5);
+    opacity: 0;
+  }
+
+  15% {
+    opacity: 1;
+  }
+
+  85% {
+    opacity: 0.8;
+  }
+
+  100% {
+    transform: translateY(-10vh) scale(1.3);
+    opacity: 0;
+  }
+}
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.container {
+  width: min(94%, 430px);
+  min-height: 90vh;
+  margin: 30px auto;
+  padding: 32px 18px;
+
+  position: relative;
+  z-index: 1;
+
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 28px;
+
+  background: rgba(10, 10, 35, 0.55);
+  backdrop-filter: blur(18px);
+
+  box-shadow:
+    0 20px 60px rgba(0, 0, 0, 0.45),
+    inset 0 0 30px rgba(137, 79, 255, 0.08);
+}
+
+/* =========================
+   TOP SECTION
+========================= */
+
+.hero {
+  text-align: center;
+  padding: 15px 8px 30px;
+}
+
+.heart {
+  display: inline-block;
+  font-size: 32px;
+  margin-bottom: 15px;
+  animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+  0%, 100% {
+    transform: scale(1);
+  }
+
+  50% {
+    transform: scale(1.2);
+  }
+}
+
+h1 {
+  font-size: clamp(2rem, 8vw, 3rem);
+  line-height: 1.1;
+
+  background: linear-gradient(
+    90deg,
+    #ffffff,
+    #d7b7ff,
+    #ffb8e6
+  );
+
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.subtitle {
+  margin-top: 14px;
+  color: #d7d2ee;
+  font-size: 0.98rem;
+  line-height: 1.6;
+}
+
+/* =========================
+   TYPEWRITER
+========================= */
+
+.typewriter-box {
+  min-height: 60px;
+  margin-top: 22px;
+  padding: 15px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border-radius: 18px;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(204, 166, 255, 0.18);
+}
+
+#typewriter {
+  color: #f1d7ff;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+.cursor {
+  display: inline-block;
+  color: #ffb5e4;
+  animation: blink 0.8s infinite;
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+/* =========================
+   CAROUSEL
+========================= */
+
+.carousel-section {
+  margin-top: 10px;
+}
+
+.section-title {
+  text-align: center;
+  margin-bottom: 18px;
+  color: #ffffff;
+  font-size: 1.15rem;
+}
+
+.carousel {
+  overflow: hidden;
+  border-radius: 25px;
+}
+
+.slider {
+  display: flex;
+  transition: transform 0.5s ease;
+}
+
+.card {
+  min-width: 100%;
+  min-height: 310px;
+
+  padding: 28px 22px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  text-align: center;
+
+  border-radius: 25px;
+
+  background:
+    linear-gradient(
+      145deg,
+      rgba(122, 70, 255, 0.22),
+      rgba(255, 109, 204, 0.12)
+    );
+
+  border: 1px solid rgba(255, 255, 255, 0.14);
+
+  box-shadow:
+    inset 0 0 30px rgba(255, 255, 255, 0.03),
+    0 15px 40px rgba(0, 0, 0, 0.25);
+}
+
+.card-number {
+  width: 42px;
+  height: 42px;
+
+  display: grid;
+  place-items: center;
+
+  margin-bottom: 18px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.12);
+  color: #f4c7ff;
+}
+
+.card h2 {
+  font-size: 1.7rem;
+  margin-bottom: 10px;
+}
+
+.card-subtext {
+  color: #cfc8e7;
+  font-size: 0.92rem;
+  line-height: 1.5;
+  margin-bottom: 20px;
+}
+
+.message {
+  width: 100%;
+
+  padding: 16px;
+
+  border-radius: 16px;
+
+  background: rgba(0, 0, 0, 0.2);
+  border: 1px dashed rgba(255, 255, 255, 0.2);
+
+  color: #f8ddff;
+  line-height: 1.6;
+  font-size: 0.92rem;
+}
+
+/* =========================
+   BUTTONS
+========================= */
+
+.controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+
+  margin-top: 20px;
+}
+
+.nav-btn {
+  width: 48px;
+  height: 48px;
+
+  border: none;
+  border-radius: 50%;
+
+  color: white;
+  font-size: 1.3rem;
+
+  cursor: pointer;
+
+  background:
+    linear-gradient(
+      135deg,
+      rgba(126, 76, 255, 0.8),
+      rgba(255, 91, 183, 0.65)
+    );
+
+  box-shadow: 0 8px 25px rgba(114, 61, 255, 0.3);
+
+  transition: 0.25s;
+}
+
+.nav-btn:active {
+  transform: scale(0.9);
+}
+
+.dots {
+  display: flex;
+  gap: 7px;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+
+  border-radius: 50%;
+
+  background: rgba(255, 255, 255, 0.3);
+
+  transition: 0.3s;
+}
+
+.dot.active {
+  width: 22px;
+  border-radius: 20px;
+  background: #f2b5ff;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer {
+  text-align: center;
+  margin-top: 28px;
+
+  color: rgba(255, 255, 255, 0.55);
+  font-size: 0.78rem;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media (max-width: 400px) {
+  .container {
+    padding: 25px 13px;
+  }
+
+  .card {
+    min-height: 290px;
+  }
+
+  .card h2 {
+    font-size: 1.45rem;
+  }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- FLOATING STARS -->
+<div class="stars" id="stars"></div>
+
+
+<!-- MAIN WEBSITE -->
+<main class="container">
+
+  <!-- =========================
+       TOP TEXT
+       EDIT HERE
+  ========================== -->
+
+  <section class="hero">
+
+    <div class="heart">💜</div>
+
+    <!-- EDIT TITLE HERE -->
+    <h1>Our Little Universe</h1>
+
+    <!-- EDIT SUBTITLE HERE -->
+    <p class="subtitle">
+      Some people feel like home,
+      even when they are miles away. ✨
+    </p>
+
+    <div class="typewriter-box">
+
+      <!-- TYPEWRITER TEXT COMES HERE -->
+      <span id="typewriter"></span>
+
+      <span class="cursor">|</span>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       5 CARDS
+       EDIT TEXT HERE
+  ========================== -->
+
+  <section class="carousel-section">
+
+    <h3 class="section-title">
+      Five little things for you 💫
+    </h3>
+
+    <div class="carousel">
+
+      <div class="slider" id="slider">
+
+
+        <!-- CARD 1 -->
+        <article class="card">
+
+          <div class="card-number">01</div>
+
+          <h2>First Hello</h2>
+
+          <p class="card-subtext">
+            Every beautiful story starts somewhere.
+          </p>
+
+          <div class="message">
+            Write your first memory or
+            a sweet message here. 💌
+          </div>
+
+        </article>
+
+
+        <!-- CARD 2 -->
+        <article class="card">
+
+          <div class="card-number">02</div>
+
+          <h2>Your Smile</h2>
+
+          <p class="card-subtext">
+            One smile can make an ordinary day special.
+          </p>
+
+          <div class="message">
+            Write something you love
+            about their smile here. 😊
+          </div>
+
+        </article>
+
+
+        <!-- CARD 3 -->
+        <article class="card">
+
+          <div class="card-number">03</div>
+
+          <h2>Our Memory</h2>
+
+          <p class="card-subtext">
+            Some moments stay with us forever.
+          </p>
+
+          <div class="message">
+            Add your favorite memory,
+            date, place or little story here. ✨
+          </div>
+
+        </article>
+
+
+        <!-- CARD 4 -->
+        <article class="card">
+
+          <div class="card-number">04</div>
+
+          <h2>Thank You</h2>
+
+          <p class="card-subtext">
+            For every little thing that mattered.
+          </p>
+
+          <div class="message">
+            Write what you are thankful
+            for here. 💜
+          </div>
+
+        </article>
+
+
+        <!-- CARD 5 -->
+        <article class="card">
+
+          <div class="card-number">05</div>
+
+          <h2>Forever?</h2>
+
+          <p class="card-subtext">
+            Maybe this is only the beginning.
+          </p>
+
+          <div class="message">
+            Write your final romantic
+            message here. 🌙
+          </div>
+
+        </article>
+
+
+      </div>
+    </div>
+
+
+    <!-- CONTROLS -->
+
+    <div class="controls">
+
+      <button class="nav-btn" id="prevBtn">
+        ←
+      </button>
+
+      <div class="dots">
+
+        <span class="dot active"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+
+      </div>
+
+      <button class="nav-btn" id="nextBtn">
+        →
+      </button>
+
+    </div>
+
+  </section>
+
+
+  <p class="footer">
+    Made with love, under the same stars ✨
+  </p>
+
+</main>
+
+
+<script>
+
+/* =========================
+   FLOATING STARS
+========================= */
+
+const starsContainer =
+document.getElementById("stars");
+
+for (let i = 0; i < 45; i++) {
+
+  const star =
+  document.createElement("span");
+
+  star.className = "star";
+
+  star.style.left =
+  Math.random() * 100 + "%";
+
+  star.style.animationDuration =
+  6 + Math.random() * 10 + "s";
+
+  star.style.animationDelay =
+  Math.random() * 8 + "s";
+
+  star.style.width =
+  2 + Math.random() * 4 + "px";
+
+  star.style.height =
+  star.style.width;
+
+  starsContainer.appendChild(star);
+
+}
+
+
+/* =========================
+   TYPEWRITER
+   EDIT THESE TEXTS
+========================= */
+
+const typewriterTexts = [
+
+  "You are my favorite notification. 💌",
+
+  "Somewhere between hello and forever... ✨",
+
+  "You make ordinary moments feel magical. 💜",
+
+  "Maybe the stars brought us here. 🌙"
+
+];
+
+const typewriter =
+document.getElementById("typewriter");
+
+let textIndex = 0;
+let characterIndex = 0;
+let deleting = false;
+
+
+function typeEffect() {
+
+  const currentText =
+  typewriterTexts[textIndex];
+
+
+  if (!deleting) {
+
+    typewriter.textContent =
+    currentText.substring(
+      0,
+      characterIndex + 1
+    );
+
+    characterIndex++;
+
+
+    if (
+      characterIndex ===
+      currentText.length
+    ) {
+
+      deleting = true;
+
+      setTimeout(
+        typeEffect,
+        1800
+      );
+
+      return;
+    }
+
+  }
+
+  else {
+
+    typewriter.textContent =
+    currentText.substring(
+      0,
+      characterIndex - 1
+    );
+
+    characterIndex--;
+
+
+    if (
+      characterIndex === 0
+    ) {
+
+      deleting = false;
+
+      textIndex =
+      (textIndex + 1)
+      %
+      typewriterTexts.length;
+
+    }
+
+  }
+
+
+  setTimeout(
+    typeEffect,
+    deleting ? 35 : 65
+  );
+
+}
+
+typeEffect();
+
+
+/* =========================
+   CARD SLIDER
+========================= */
+
+const slider =
+document.getElementById("slider");
+
+const cards =
+document.querySelectorAll(".card");
+
+const dots =
+document.querySelectorAll(".dot");
+
+const nextBtn =
+document.getElementById("nextBtn");
+
+const prevBtn =
+document.getElementById("prevBtn");
+
+let currentCard = 0;
+
+
+function showCard(index) {
+
+  if (
+    index >= cards.length
+  ) {
+
+    currentCard = 0;
+
+  }
+
+  else if (
+    index < 0
+  ) {
+
+    currentCard =
+    cards.length - 1;
+
+  }
+
+  else {
+
+    currentCard = index;
+
+  }
+
+
+  slider.style.transform =
+  `translateX(-${currentCard * 100}%)`;
+
+
+  dots.forEach(
+    (dot, i) => {
+
+      dot.classList.toggle(
+        "active",
+        i === currentCard
+      );
+
+    }
+  );
+
+}
+
+
+nextBtn.addEventListener(
+  "click",
+  () => {
+
+    showCard(
+      currentCard + 1
+    );
+
+  }
+);
+
+
+prevBtn.addEventListener(
+  "click",
+  () => {
+
+    showCard(
+      currentCard - 1
+    );
+
+  }
+);
+
+
+/* DOT CLICK */
+
+dots.forEach(
+  (dot, index) => {
+
+    dot.addEventListener(
+      "click",
+      () => {
+
+        showCard(index);
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================
+   MOBILE SWIPE
+========================= */
+
+let touchStartX = 0;
+
+
+slider.addEventListener(
+  "touchstart",
+  event => {
+
+    touchStartX =
+    event.touches[0].clientX;
+
+  }
+);
+
+
+slider.addEventListener(
+  "touchend",
+  event => {
+
+    const touchEndX =
+    event.changedTouches[0].clientX;
+
+    const difference =
+    touchStartX - touchEndX;
+
+
+    if (
+      difference > 50
+    ) {
+
+      showCard(
+        currentCard + 1
+      );
+
+    }
+
+    else if (
+      difference < -50
+    ) {
+
+      showCard(
+        currentCard - 1
+      );
+
+    }
+
+  }
+);
+
+</script>
+
+</body>
+  </html>
